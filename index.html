@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Matrices</title>
+    <style>
+        :root {
+            --bg: #d8f2f5;
+            --panel: #e8fbfd;
+            --panel-border: #bfe8ea;
+            --accent: #00cbcc;
+            --accent-soft: #6bbef9;
+            --text: #123248;
+            --muted: #4a7183;
+            --shadow: 0 18px 36px rgba(18, 50, 72, 0.1);
+            --input: #e7f9fb;
+            --table: #d8f0f5;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Inter", "Segoe UI", Arial, sans-serif;
+            color: var(--text);
+            background: radial-gradient(circle at top left, rgba(0, 203, 204, 0.15), transparent 24%),
+                linear-gradient(180deg, #d8f2f5 0%, #e6fbff 100%);
+        }
+
+        .page {
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 36px 24px 56px;
+        }
+
+        .panel {
+            background: var(--panel);
+            border: 1px solid var(--panel-border);
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            padding: 34px;
+        }
+
+        h2,
+        h3 {
+            margin: 0;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            color: var(--text);
+            font-size: clamp(2rem, 2.4vw, 2.6rem);
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            margin-bottom: 32px;
+            line-height: 1.6;
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .field {
+            flex: 1;
+            min-width: 160px;
+            display: grid;
+            gap: 10px;
+            text-align: left;
+        }
+
+        label {
+            font-size: 0.95rem;
+            color: var(--muted);
+        }
+
+        input[type="number"] {
+            width: 100%;
+            border: 1px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 14px 16px;
+            font-size: 1rem;
+            color: var(--text);
+            background: var(--input);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+            gap: 14px;
+            margin-bottom: 32px;
+        }
+
+        button {
+            border: none;
+            border-radius: 999px;
+            padding: 14px 28px;
+            background: linear-gradient(135deg, var(--accent), #00e5e5);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+        }
+
+        button.secondary {
+            background: #b5e9f6;
+            color: var(--text);
+        }
+
+        button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 18px 38px rgba(45, 111, 209, 0.18);
+        }
+
+        .panel table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 22px 0;
+            background: var(--table);
+            border-radius: 18px;
+            overflow: hidden;
+        }
+
+        .panel td {
+            border: 1px solid #e2e8f0;
+            padding: 12px;
+        }
+
+        .panel table input {
+            width: 100%;
+            padding: 10px 8px;
+            border-radius: 10px;
+            border: 1px solid #c3d1db;
+            background: var(--input);
+            color: var(--text);
+            text-align: center;
+        }
+
+        #resultado {
+            min-height: 88px;
+            padding-top: 8px;
+        }
+
+        .section {
+            margin-top: 28px;
+        }
+
+        @media (max-width: 640px) {
+            .page {
+                padding: 24px 16px 40px;
+            }
+
+            .row,
+            .buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+        <div class="panel">
+            <h2>Suma y Multiplicación de Matrices</h2>
+            <p class="subtitle">Introduce las dimensiones y los valores para calcular las operaciones con estilo
+                profesional.</p>
+
+            <div class="row">
+                <div class="field">
+                    <label for="filasA">Filas Matriz A</label>
+                    <input type="number" id="filasA" min="1" placeholder="Ej: 2">
+                </div>
+                <div class="field">
+                    <label for="columnasA">Columnas Matriz A</label>
+                    <input type="number" id="columnasA" min="1" placeholder="Ej: 3">
+                </div>
+                <div class="field">
+                    <label for="filasB">Filas Matriz B</label>
+                    <input type="number" id="filasB" min="1" placeholder="Ej: 3">
+                </div>
+                <div class="field">
+                    <label for="columnasB">Columnas Matriz B</label>
+                    <input type="number" id="columnasB" min="1" placeholder="Ej: 2">
+                </div>
+            </div>
+
+            <div class="buttons">
+                <button id="btnCrear">Generar matrices</button>
+                <button id="btnSumar" class="secondary">Sumar</button>
+                <button id="btnMultiplicar" class="secondary">Multiplicar</button>
+            </div>
+
+            <div id="matrices"></div>
+
+            <div class="section">
+                <h3>Resultado</h3>
+                <div id="resultado"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contenedor del script principal -->
+    <script>
+        const $ = id => document.getElementById(id);
+
+        const getPositiveInt = id => {
+            const value = parseInt($(id).value, 10);
+            return Number.isInteger(value) && value > 0 ? value : null;
+        };
+
+        const createTable = (name, rows, cols) => {
+            let html = "<table>";
+            for (let i = 0; i < rows; i++) {
+                html += "<tr>";
+                for (let j = 0; j < cols; j++) {
+                    html += `<td><input id="${name}_${i}_${j}" type="number"></td>`;
+                }
+                html += "</tr>";
+            }
+            html += "</table>";
+            return html;
+        };
+
+        const readMatrix = (name, rows, cols) => {
+            const matrix = [];
+            for (let i = 0; i < rows; i++) {
+                matrix[i] = [];
+                for (let j = 0; j < cols; j++) {
+                    const cell = $(`${name}_${i}_${j}`);
+                    const value = parseFloat(cell.value);
+                    if (Number.isNaN(value)) {
+                        alert('Ingrese todos los valores de la matriz correctamente.');
+                        return null;
+                    }
+                    matrix[i][j] = value;
+                }
+            }
+            return matrix;
+        };
+
+        const displayResult = matrix => {
+            let html = '<table>';
+            matrix.forEach(row => {
+                html += '<tr>';
+                row.forEach(value => {
+                    html += `<td>${value}</td>`;
+                });
+                html += '</tr>';
+            });
+            html += '</table>';
+            $('resultado').innerHTML = html;
+        };
+
+        const buildMatrices = () => {
+            const rowsA = getPositiveInt('filasA');
+            const colsA = getPositiveInt('columnasA');
+            const rowsB = getPositiveInt('filasB');
+            const colsB = getPositiveInt('columnasB');
+
+            if (!rowsA || !colsA || !rowsB || !colsB) {
+                alert('Ingrese dimensiones válidas para ambas matrices.');
+                return;
+            }
+
+            $('matrices').innerHTML = `
+                <div class="section">
+                    <h3>Matriz A</h3>
+                    ${createTable('A', rowsA, colsA)}
+                </div>
+                <div class="section">
+                    <h3>Matriz B</h3>
+                    ${createTable('B', rowsB, colsB)}
+                </div>`;
+            $('resultado').innerHTML = '';
+        };
+
+        const addMatrices = () => {
+            const rowsA = getPositiveInt('filasA');
+            const colsA = getPositiveInt('columnasA');
+            const rowsB = getPositiveInt('filasB');
+            const colsB = getPositiveInt('columnasB');
+
+            if (rowsA !== rowsB || colsA !== colsB) {
+                alert('Para sumar, ambas matrices deben tener el mismo tamaño.');
+                return;
+            }
+
+            const A = readMatrix('A', rowsA, colsA);
+            const B = readMatrix('B', rowsB, colsB);
+            if (!A || !B) return;
+
+            const result = A.map((row, i) => row.map((value, j) => value + B[i][j]));
+            displayResult(result);
+        };
+
+        const multiplyMatrices = () => {
+            const rowsA = getPositiveInt('filasA');
+            const colsA = getPositiveInt('columnasA');
+            const rowsB = getPositiveInt('filasB');
+            const colsB = getPositiveInt('columnasB');
+
+            if (colsA !== rowsB) {
+                alert('Para multiplicar, las columnas de A deben coincidir con las filas de B.');
+                return;
+            }
+
+            const A = readMatrix('A', rowsA, colsA);
+            const B = readMatrix('B', rowsB, colsB);
+            if (!A || !B) return;
+
+            const result = Array.from({ length: rowsA }, () => Array(colsB).fill(0));
+            for (let i = 0; i < rowsA; i++) {
+                for (let j = 0; j < colsB; j++) {
+                    for (let k = 0; k < colsA; k++) {
+                        result[i][j] += A[i][k] * B[k][j];
+                    }
+                }
+            }
+            displayResult(result);
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            $('btnCrear').addEventListener('click', buildMatrices);
+            $('btnSumar').addEventListener('click', addMatrices);
+            $('btnMultiplicar').addEventListener('click', multiplyMatrices);
+        });
+    </script>
+
+</body>
+
+</html>
